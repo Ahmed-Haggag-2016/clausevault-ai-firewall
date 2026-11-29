@@ -1,0 +1,8 @@
+{
+  "name": "ClauseVault — Zero-Leak Contract & NDA Firewall",
+  "description": "Privacy-first contract review workspace combining on-device Gemini Nano PII scrubbing via Firebase AI Logic with Cloud Gemini playbook redlining and offline-resilient Firestore audits.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

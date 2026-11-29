@@ -1,0 +1,277 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated legal reviewer profile and default hybrid routing posture.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "minLength": 3,
+          "maxLength": 254
+        },
+        "defaultRoutingPolicy": {
+          "type": "string",
+          "enum": ["smart_hybrid", "air_gapped_local", "manual_gate"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "displayName", "email", "defaultRoutingPolicy", "createdAt", "updatedAt"]
+    },
+    "LegalPlaybook": {
+      "title": "LegalPlaybook",
+      "description": "Organization negotiation standards used by Cloud Gemini when evaluating scrubbed contracts.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "governingLaw": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "maxLiabilityCap": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "paymentTermsDays": {
+          "type": "number"
+        },
+        "ipOwnershipStance": {
+          "type": "string",
+          "enum": ["vendor_retains_background", "mutual_work_product", "client_owns_deliverables"]
+        },
+        "autoRenewalNoticeDays": {
+          "type": "number"
+        },
+        "customDirectives": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "name",
+        "governingLaw",
+        "maxLiabilityCap",
+        "paymentTermsDays",
+        "ipOwnershipStance",
+        "autoRenewalNoticeDays",
+        "customDirectives",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ContractAudit": {
+      "title": "ContractAudit",
+      "description": "Sanitized, zero-PII contract audit record persisted after on-device firewall scrubbing.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "contractType": {
+          "type": "string",
+          "enum": ["Mutual NDA", "Enterprise MSA", "Contractor IP Agreement", "Employment Offer Letter", "Vendor DPA", "Custom Agreement"]
+        },
+        "routingPolicy": {
+          "type": "string",
+          "enum": ["smart_hybrid", "air_gapped_local", "manual_gate"]
+        },
+        "inferenceSource": {
+          "type": "string",
+          "enum": ["on_device_nano", "local_deterministic", "hybrid_cloud_gemini", "offline_queued"]
+        },
+        "status": {
+          "type": "string",
+          "enum": ["scrubbed_local", "cloud_synthesized", "finalized"]
+        },
+        "riskPosture": {
+          "type": "string",
+          "enum": ["low", "moderate", "critical"]
+        },
+        "wordCount": {
+          "type": "number"
+        },
+        "entitiesMaskedCount": {
+          "type": "number"
+        },
+        "redactionCategories": {
+          "type": "array"
+        },
+        "redactedSummary": {
+          "type": "string",
+          "maxLength": 4000
+        },
+        "scrubbedText": {
+          "type": "string",
+          "maxLength": 30000
+        },
+        "findingsCount": {
+          "type": "number"
+        },
+        "criticalCount": {
+          "type": "number"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "title",
+        "contractType",
+        "routingPolicy",
+        "inferenceSource",
+        "status",
+        "riskPosture",
+        "wordCount",
+        "entitiesMaskedCount",
+        "redactionCategories",
+        "redactedSummary",
+        "scrubbedText",
+        "findingsCount",
+        "criticalCount",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ClauseFinding": {
+      "title": "ClauseFinding",
+      "description": "Individual clause risk finding and redline counter-proposal tied to a sanitized ContractAudit.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "auditId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "clauseTitle": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "severity": {
+          "type": "string",
+          "enum": ["critical", "moderate", "acceptable"]
+        },
+        "sourceEngine": {
+          "type": "string",
+          "enum": ["on_device_nano", "local_ruleset", "cloud_gemini"]
+        },
+        "excerpt": {
+          "type": "string",
+          "maxLength": 1200
+        },
+        "riskRationale": {
+          "type": "string",
+          "maxLength": 1200
+        },
+        "suggestedRedline": {
+          "type": "string",
+          "maxLength": 2000
+        },
+        "resolutionState": {
+          "type": "string",
+          "enum": ["pending", "accepted", "dismissed"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "auditId",
+        "clauseTitle",
+        "severity",
+        "sourceEngine",
+        "excerpt",
+        "riskRationale",
+        "suggestedRedline",
+        "resolutionState",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Owner-only user profile document storing PII email and default routing preference."
+    },
+    "/users/{userId}/playbooks/{playbookId}": {
+      "schema": { "$ref": "#/entities/LegalPlaybook" },
+      "description": "Custom company legal playbooks owned by the authenticated reviewer."
+    },
+    "/users/{userId}/audits/{auditId}": {
+      "schema": { "$ref": "#/entities/ContractAudit" },
+      "description": "Sanitized contract audit records containing only tokenized contract text."
+    },
+    "/users/{userId}/audits/{auditId}/findings/{findingId}": {
+      "schema": { "$ref": "#/entities/ClauseFinding" },
+      "description": "Clause-level risk findings and redline proposals linked to a parent ContractAudit."
+    }
+  }
+}
