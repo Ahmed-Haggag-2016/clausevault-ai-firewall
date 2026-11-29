@@ -78,7 +78,6 @@
    - *Mutual NDA — Project Helios* (hidden 36-month non-solicit, perpetual NDA, named executives)
    - *Enterprise SaaS MSA — Nimbus Infrastructure* (uncapped liability, 90-day auto-renewal, bank routing numbers)
    - *Contractor IP & Advisory Agreement — Kestrel AI* (SSN exposure, broad prior-invention capture)
-   - *Employment Offer Letter — Forte Cloud* (ALL-CAPS org `FORTE CLOUD`, `10,000 shares` equity `[EQUITY_1]`, underscore signature `_____AbdelRahman Elposhi_____`, preserved job titles & relative terms)
 3. **Run On-Device Privacy Firewall & Triage:** Inspect the **Original Local Vault** vs. **Sanitized Cloud Payload**, check the **Detected By** badges (`Deterministic` vs `Gemini Nano`) in the Token Dictionary, and toggle a token mask to see the Pre-Flight Leak Gate respond live.
 4. **Escalate Scrubbed Payload to Cloud:** Click **Escalate Scrubbed Payload to Cloud** to run `InferenceMode.ONLY_IN_CLOUD` synthesis against your active **Legal Playbook**.
 5. **Export:** Download a zero-PII **PDF Audit Report** or export **Re-Hydrated Markdown** with original names restored locally.
